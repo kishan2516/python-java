@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Roadmap | Python & Java</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --python-blue: #3776AB;
+    --python-yellow: #FFD43B;
+    --java-red: #EA2D2E;
+    --java-orange: #F89820;
+    --dark-bg: #0a0e1a;
+    --card-bg: rgba(255,255,255,0.04);
+    --text-light: #e8eaf0;
+    --text-muted: #8892a4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark-bg);
+    color: var(--text-light);
+    overflow-x: hidden;
+  }
+
+  /* ============ ENTRANCE SCREEN ============ */
+  #entrance {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 30% 40%, #1a2744 0%, #0a0e1a 60%);
+    overflow: hidden;
+  }
+
+  .entrance-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .e-particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: floatP 8s ease-in-out infinite;
+  }
+
+  @keyframes floatP {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(180deg); }
+  }
+
+  .entrance-center {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .entrance-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    background: linear-gradient(135deg, var(--python-yellow) 0%, #fff 40%, var(--java-orange) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .entrance-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .book-btn-wrap {
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+
+  .book-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 42px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+
+  .book-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255,212,59,0.5);
+    border-radius: 4px;
+    transition: all 0.4s;
+  }
+
+  .book-btn::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    background: linear-gradient(135deg, rgba(55,118,171,0.2), rgba(234,45,46,0.2));
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .book-btn:hover::before { border-color: var(--python-yellow); box-shadow: 0 0 30px rgba(255,212,59,0.2); }
+  .book-btn:hover::after { opacity: 1; }
+  .book-btn:hover { transform: scale(1.03); }
+
+  .book-icon {
+    font-size: 1.4rem;
+    animation: bookPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes bookPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  /* Floating entrance books */
+  .e-book {
+    position: absolute;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    opacity: 0.08;
+    animation: floatBook linear infinite;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @keyframes floatBook {
+    0% { transform: translateY(110vh) rotate(-15deg); opacity: 0; }
+    10% { opacity: 0.08; }
+    90% { opacity: 0.08; }
+    100% { transform: translateY(-20vh) rotate(15deg); opacity: 0; }
+  }
+
+  /* ============ BOOK OPENING ANIMATION ============ */
+  #book-open {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #0a0e1a;
+    perspective: 1200px;
+  }
+
+  .book-3d {
+    position: relative;
+    width: 340px;
+    height: 460px;
+    transform-style: preserve-3d;
+  }
+
+  .book-spine {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 30px;
+    height: 100%;
+    background: linear-gradient(180deg, #2a1f00, #8B6914, #2a1f00);
+    transform: translateX(-50%) translateZ(-2px);
+    border-radius: 2px 0 0 2px;
+    box-shadow: inset -3px 0 8px rgba(0,0,0,0.5);
+  }
+
+  .book-cover-left {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 170px;
+    height: 100%;
+    background: linear-gradient(135deg, #1e3a5f 0%, #0d2137 50%, #1a3352 100%);
+    transform-origin: right center;
+    transform: rotateY(0deg);
+    border-radius: 4px 0 0 4px;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.8);
+    transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    border: 1px solid rgba(55,118,171,0.3);
+  }
+
+  .book-cover-right {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 170px;
+    height: 100%;
+    background: linear-gradient(135deg, #3d0a0a 0%, #1a0505 50%, #350808 100%);
+    transform-origin: left center;
+    transform: rotateY(0deg);
+    border-radius: 0 4px 4px 0;
+    box-shadow: 8px 0 40px rgba(0,0,0,0.8);
+    transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    border: 1px solid rgba(234,45,46,0.3);
+  }
+
+  .cover-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    opacity: 0.6;
+  }
+
+  .cover-logo svg { width: 60px; height: 60px; }
+  .cover-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-top: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .book-cover-left .cover-label { color: var(--python-yellow); }
+  .book-cover-right .cover-label { color: var(--java-orange); }
+
+  .book-pages {
+    position: absolute;
+    left: 50%;
+    top: 4px;
+    transform: translateX(-50%);
+    width: 6px;
+    height: calc(100% - 8px);
+    background: repeating-linear-gradient(
+      90deg,
+      #f0e8d0 0px, #f0e8d0 1px,
+      #e8dfc8 1px, #e8dfc8 2px
+    );
+    box-shadow: 0 0 20px rgba(240,232,208,0.15);
+  }
+
+  .book-inner-glow {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.8s 0.8s;
+    background: radial-gradient(ellipse at center, rgba(255,212,59,0.05) 0%, transparent 70%);
+  }
+
+  .book-inner-glow.visible { opacity: 1; }
+
+  .book-open-active .book-cover-left { transform: rotateY(-160deg); }
+  .book-open-active .book-cover-right { transform: rotateY(160deg); }
+
+  .book-open-text {
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: rgba(255,212,59,0.7);
+    white-space: nowrap;
+    letter-spacing: 0.2em;
+    opacity: 0;
+    animation: none;
+  }
+
+  .open-anim .book-open-text {
+    animation: fadeUp 0.6s 0.3s forwards;
+  }
+
+  /* ============ MAIN SITE ============ */
+  #main-site {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.8s;
+  }
+
+  #main-site.visible {
+    display: block;
+    opacity: 1;
+  }
+
+  /* ============ BACKGROUND ============ */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Dual gradient zones */
+  .bg-canvas::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 15% 50%, rgba(55,118,171,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 70% at 85% 50%, rgba(234,45,46,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 50% 10%, rgba(255,212,59,0.04) 0%, transparent 60%);
+  }
+
+  .bg-canvas::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle 1px at 20% 30%, rgba(55,118,171,0.4) 0%, transparent 100%),
+      radial-gradient(circle 1px at 80% 70%, rgba(234,45,46,0.4) 0%, transparent 100%);
+    background-size: 60px 60px;
+    opacity: 0.3;
+  }
+
+  /* Floating background elements */
+  .bg-float {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+  }
+
+  .float-book {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    animation: bgFloat ease-in-out infinite;
+    opacity: 0.06;
+    filter: blur(0.5px);
+  }
+
+  .float-logo {
+    opacity: 0.07;
+    animation: bgFloat ease-in-out infinite;
+  }
+
+  .float-paper {
+    width: clamp(60px, 8vw, 100px);
+    height: clamp(75px, 10vw, 130px);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 3px;
+    animation: bgFloat ease-in-out infinite;
+    opacity: 0.05;
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), transparent);
+  }
+
+  .float-code {
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(0.5rem, 1.2vw, 0.9rem);
+    color: rgba(255,255,255,0.06);
+    animation: bgFloat ease-in-out infinite;
+    white-space: pre;
+    line-height: 1.5;
+  }
+
+  @keyframes bgFloat {
+    0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+    33% { transform: translateY(-18px) rotate(calc(var(--rot, 0deg) + 3deg)); }
+    66% { transform: translateY(-8px) rotate(calc(var(--rot, 0deg) - 2deg)); }
+  }
+
+  /* ============ NAV ============ */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    background: rgba(10,14,26,0.8);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 0 5vw;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--python-yellow), var(--java-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-pill {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-pill.python { border-color: rgba(55,118,171,0.4); }
+  .nav-pill.java { border-color: rgba(234,45,46,0.4); }
+  .nav-pill.python:hover, .nav-pill.python.active { background: rgba(55,118,171,0.2); color: #7bb8e8; border-color: var(--python-blue); }
+  .nav-pill.java:hover, .nav-pill.java.active { background: rgba(234,45,46,0.2); color: #f48080; border-color: var(--java-red); }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 5vw 4rem;
+  }
+
+  .hero-inner { max-width: 900px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    border-radius: 20px;
+    background: rgba(255,212,59,0.08);
+    border: 1px solid rgba(255,212,59,0.2);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--python-yellow);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title .word-py {
+    background: linear-gradient(135deg, var(--python-blue), var(--python-yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title .word-amp {
+    color: rgba(255,255,255,0.2);
+    font-style: italic;
+  }
+
+  .hero-title .word-java {
+    background: linear-gradient(135deg, var(--java-red), var(--java-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-btn {
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    letter-spacing: 0.05em;
+  }
+
+  .cta-python {
+    background: linear-gradient(135deg, var(--python-blue), #4a9fd4);
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(55,118,171,0.3);
+  }
+
+  .cta-python:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(55,118,171,0.5); }
+
+  .cta-java {
+    background: linear-gradient(135deg, var(--java-red), var(--java-orange));
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(234,45,46,0.3);
+  }
+
+  .cta-java:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(234,45,46,0.5); }
+
+  /* ============ DIVIDER ============ */
+  .section-divider {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem 5vw;
+  }
+
+  .divider-line {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .divider-line::before, .divider-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  }
+
+  .divider-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* ============ ROADMAP LAYOUT ============ */
+  .roadmap-container {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 5vw 6rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    gap: 0;
+    align-items: start;
+  }
+
+  /* Center timeline */
+  .timeline-center {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+  }
+
+  .timeline-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(180deg, var(--python-blue) 0%, rgba(255,255,255,0.1) 50%, var(--java-red) 100%);
+  }
+
+  .timeline-node {
+    position: relative;
+    z-index: 2;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin: 0 auto 0;
+    flex-shrink: 0;
+  }
+
+  .timeline-spacer {
+    flex: 1;
+    min-height: 80px;
+  }
+
+  /* Roadmap columns */
+  .roadmap-col { display: flex; flex-direction: column; gap: 0; }
+  .roadmap-col.left { padding-right: 20px; }
+  .roadmap-col.right { padding-left: 20px; }
+
+  /* Roadmap Phase Header */
+  .phase-header {
+    padding: 2.5rem 0 1rem;
+    position: relative;
+  }
+
+  .phase-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+
+  .phase-tag.py { background: rgba(55,118,171,0.15); color: #7bb8e8; border: 1px solid rgba(55,118,171,0.3); }
+  .phase-tag.java { background: rgba(234,45,46,0.15); color: #f48080; border: 1px solid rgba(234,45,46,0.3); }
+
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* Step Cards */
+  .step-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 16px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .step-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    border-radius: 3px 0 0 3px;
+  }
+
+  .step-card.py::before { background: linear-gradient(180deg, var(--python-blue), var(--python-yellow)); }
+  .step-card.java::before { background: linear-gradient(180deg, var(--java-red), var(--java-orange)); }
+
+  .step-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.07);
+  }
+
+  .step-card.py:hover { box-shadow: 0 8px 32px rgba(55,118,171,0.15); }
+  .step-card.java:hover { box-shadow: 0 8px 32px rgba(234,45,46,0.15); }
+
+  .step-num {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    opacity: 0.5;
+  }
+
+  .step-card.py .step-num { color: var(--python-yellow); }
+  .step-card.java .step-num { color: var(--java-orange); }
+
+  .step-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .step-tag {
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+  }
+
+  .step-tag.py { background: rgba(55,118,171,0.12); color: #7bb8e8; border: 1px solid rgba(55,118,171,0.2); }
+  .step-tag.java { background: rgba(234,45,46,0.1); color: #f48080; border: 1px solid rgba(234,45,46,0.2); }
+
+  /* ============ STATS BAR ============ */
+  .stats-bar {
+    position: relative;
+    z-index: 1;
+    padding: 4rem 5vw;
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .stats-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .stat-item { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-num.py { background: linear-gradient(135deg, var(--python-blue), var(--python-yellow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-num.java { background: linear-gradient(135deg, var(--java-red), var(--java-orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-num.both { background: linear-gradient(135deg, var(--python-yellow), var(--java-orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .stat-label { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 3rem 5vw;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 1rem;
+  }
+
+  footer a { color: var(--python-yellow); text-decoration: none; }
+
+  /* Scroll animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    .roadmap-grid { grid-template-columns: 1fr; }
+    .timeline-center { display: none; }
+    .roadmap-col.left, .roadmap-col.right { padding: 0; }
+    .nav-pills { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== ENTRANCE SCREEN ===== -->
+<div id="entrance">
+  <div class="entrance-particles" id="eParticles"></div>
+
+  <!-- Floating books in entrance -->
+  <div id="eBooks"></div>
+
+  <div class="entrance-center">
+    <p class="entrance-sub">Master the Art of Programming</p>
+    <h1 class="entrance-title">Python & Java<br>Roadmap</h1>
+    <div class="book-btn-wrap">
+      <button class="book-btn" id="enterBtn">
+        <span class="book-icon">📖</span>
+        <span>Click to Open</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOOK OPENING ANIMATION ===== -->
+<div id="book-open">
+  <div class="book-3d" id="book3d">
+    <div class="book-pages"></div>
+    <div class="book-spine"></div>
+
+    <!-- Left cover: Python -->
+    <div class="book-cover-left">
+      <div class="cover-logo">
+        <!-- Python SVG logo -->
+        <svg viewBox="0 0 256 255" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pyG1" x1="12.959%" y1="12.039%" x2="79.639%" y2="78.201%">
+              <stop offset="0%" stop-color="#387EB8"/>
+              <stop offset="100%" stop-color="#366994"/>
+            </linearGradient>
+            <linearGradient id="pyG2" x1="19.128%" y1="20.579%" x2="90.742%" y2="88.429%">
+              <stop offset="0%" stop-color="#FFE052"/>
+              <stop offset="100%" stop-color="#FFC331"/>
+            </linearGradient>
+          </defs>
+          <path d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.413 36.218 63.095 36.218 63.095h21.3v-30.41s-1.149-36.218 35.632-36.218h61.37s34.465.557 34.465-33.315V33.97S194.67.072 126.916.072zm-34.29 19.574a11.1 11.1 0 0 1 11.1 11.1 11.1 11.1 0 0 1-11.1 11.1 11.1 11.1 0 0 1-11.1-11.1 11.1 11.1 0 0 1 11.1-11.1z" fill="url(#pyG1)"/>
+          <path d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.218-63.096-36.218-63.096h-21.3v30.41s1.149 36.218-35.632 36.218h-61.37s-34.465-.557-34.465 33.315v56.932s-5.235 33.898 62.215 33.898v.022zm34.289-19.574a11.1 11.1 0 0 1-11.1-11.1 11.1 11.1 0 0 1 11.1-11.1 11.1 11.1 0 0 1 11.1 11.1 11.1 11.1 0 0 1-11.1 11.1z" fill="url(#pyG2)"/>
+        </svg>
+        <div class="cover-label">Python</div>
+      </div>
+    </div>
+
+    <!-- Right cover: Java -->
+    <div class="book-cover-right">
+      <div class="cover-logo">
+        <!-- Java cup SVG -->
+        <svg viewBox="0 0 304 304" xmlns="http://www.w3.org/2000/svg" width="60" height="60">
+          <path d="M118.76 220.87s-14.03 8.16 9.99 10.93c29.07 3.32 43.92 2.84 75.97-3.22 0 0 8.43 5.29 20.2 9.87-71.84 30.79-162.6-1.79-106.16-17.58zM110.42 189.4s-15.74 11.65 8.3 14.14c31.11 3.2 55.69 3.47 98.18-4.7 0 0 5.87 5.96 15.1 9.21-86.95 25.44-183.77 2.01-121.58-18.65z" fill="#F89820"/>
+          <path d="M168.91 112.69c17.73 20.41-4.66 38.77-4.66 38.77s44.98-23.22 24.33-52.32c-19.31-27.13-34.13-40.63 46.04-87.12 0 0-125.84 31.42-65.71 100.67z" fill="#EA2D2E"/>
+          <path d="M256.46 244.28s10.38 8.56-11.44 15.18c-41.52 12.57-172.93 16.37-209.43.5-13.12-5.71 11.49-13.62 19.24-15.3 8.08-1.75 12.7-1.43 12.7-1.43-14.62-10.3-94.48 20.22-40.56 28.97 147.33 23.89 268.59-10.76 229.49-27.92zM125.47 156.32s-66.97 15.92-23.72 21.72c18.29 2.45 54.74 1.9 88.73-.94 27.76-2.34 55.64-7.3 55.64-7.3s-9.78 4.19-16.87 9.04c-68.12 17.92-199.63 9.58-161.79-8.75 32.03-15.67 57.98-13.78 57.98-13.78h.03zm120.16 67.14c69.28-36 37.24-70.6 14.88-65.95-5.48 1.14-7.93 2.14-7.93 2.14s2.04-3.2 5.93-4.58c44.3-15.57 78.38 45.95-14.28 70.34.05-.03.94-.84 1.4-1.95z" fill="#F89820"/>
+          <path d="M183.29.01s38.32 38.33-36.35 97.33c-59.8 47.25-13.64 74.18-.02 104.95-34.93-31.51-60.52-59.28-43.35-85.12C128.38 78.48 197.69 61.21 183.29.01z" fill="#EA2D2E"/>
+          <path d="M132.88 301.19c66.49 4.25 168.57-2.36 171.04-33.77 0 0-4.65 11.95-54.96 21.43-56.57 10.71-126.39 9.47-167.76 2.6.01 0 8.47 7.01 51.68 9.74z" fill="#F89820"/>
+        </svg>
+        <div class="cover-label">Java</div>
+      </div>
+    </div>
+
+    <div class="book-inner-glow" id="bookGlow"></div>
+    <div class="book-open-text">Opening your roadmap...</div>
+  </div>
+</div>
+
+<!-- ===== MAIN SITE ===== -->
+<div id="main-site">
+
+  <!-- Background Layer -->
+  <div class="bg-canvas" id="bgCanvas"></div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-logo">DevRoadmap</div>
+    <div class="nav-pills">
+      <button class="nav-pill python active" onclick="scrollToSection('python-section')">🐍 Python</button>
+      <button class="nav-pill java" onclick="scrollToSection('java-section')">☕ Java</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">📚 Complete Developer Roadmap 2025</div>
+      <h1 class="hero-title">
+        <span class="word-py">Python</span>
+        <span class="word-amp"> & </span>
+        <span class="word-java">Java</span>
+      </h1>
+      <p class="hero-desc">
+        Your structured path from beginner to professional. Master two of the world's most powerful programming languages with step-by-step guidance, curated resources, and real-world projects.
+      </p>
+      <div class="hero-ctas">
+        <button class="cta-btn cta-python" onclick="scrollToSection('python-section')">🐍 Start Python Path</button>
+        <button class="cta-btn cta-java" onclick="scrollToSection('java-section')">☕ Start Java Path</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar reveal">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num py">12</div>
+        <div class="stat-label">Python Milestones</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num java">12</div>
+        <div class="stat-label">Java Milestones</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num both">6+</div>
+        <div class="stat-label">Months to Master</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num both">∞</div>
+        <div class="stat-label">Career Opportunities</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roadmap Title -->
+  <div class="section-divider">
+    <div class="divider-line">
+      <span class="divider-text">The Complete Roadmap</span>
+    </div>
+  </div>
+
+  <!-- Roadmap Section -->
+  <section class="roadmap-container" id="roadmap">
+    <div class="roadmap-grid">
+
+      <!-- LEFT: PYTHON -->
+      <div class="roadmap-col left" id="python-section">
+
+        <!-- Phase 1: Foundations -->
+        <div class="phase-header reveal">
+          <div class="phase-tag py">Phase 1</div>
+          <div class="phase-title">🐍 Python Foundations</div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-01</div>
+          <div class="step-title">Python Basics & Syntax</div>
+          <div class="step-desc">Learn variables, data types, operators, conditionals, loops, and functions. Understand Python's indentation philosophy and zen principles.</div>
+          <div class="step-tags">
+            <span class="step-tag py">variables</span>
+            <span class="step-tag py">loops</span>
+            <span class="step-tag py">functions</span>
+          </div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-02</div>
+          <div class="step-title">Data Structures</div>
+          <div class="step-desc">Master lists, tuples, dictionaries, and sets. Understand mutability, comprehensions, and built-in methods for efficient data manipulation.</div>
+          <div class="step-tags">
+            <span class="step-tag py">list</span>
+            <span class="step-tag py">dict</span>
+            <span class="step-tag py">set</span>
+          </div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-03</div>
+          <div class="step-title">OOP in Python</div>
+          <div class="step-desc">Classes, objects, inheritance, polymorphism, encapsulation, and magic methods like __init__, __str__, and __repr__.</div>
+          <div class="step-tags">
+            <span class="step-tag py">classes</span>
+            <span class="step-tag py">inheritance</span>
+            <span class="step-tag py">dunder</span>
+          </div>
+        </div>
+
+        <!-- Phase 2: Intermediate -->
+        <div class="phase-header reveal">
+          <div class="phase-tag py">Phase 2</div>
+          <div class="phase-title">Intermediate Python</div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-04</div>
+          <div class="step-title">File I/O & Exceptions</div>
+          <div class="step-desc">Read/write files, handle CSV/JSON, master try-except-finally blocks, and create custom exception classes.</div>
+          <div class="step-tags">
+            <span class="step-tag py">file I/O</span>
+            <span class="step-tag py">JSON</span>
+            <span class="step-tag py">exceptions</span>
+          </div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-05</div>
+          <div class="step-title">Modules & Packages</div>
+          <div class="step-desc">pip, virtual environments, creating packages, __init__.py, and essential stdlib modules: os, sys, pathlib, datetime.</div>
+          <div class="step-tags">
+            <span class="step-tag py">pip</span>
+            <span class="step-tag py">venv</span>
+            <span class="step-tag py">stdlib</span>
+          </div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-06</div>
+          <div class="step-title">Functional & Advanced</div>
+          <div class="step-desc">Decorators, generators, iterators, lambda, map/filter/reduce, closures, and context managers with "with" statements.</div>
+          <div class="step-tags">
+            <span class="step-tag py">decorators</span>
+            <span class="step-tag py">generators</span>
+            <span class="step-tag py">closures</span>
+          </div>
+        </div>
+
+        <!-- Phase 3: Professional -->
+        <div class="phase-header reveal">
+          <div class="phase-tag py">Phase 3</div>
+          <div class="phase-title">Professional Python</div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-07</div>
+          <div class="step-title">Web Development</div>
+          <div class="step-desc">Build REST APIs with FastAPI or Django. Understand request/response cycles, routing, middleware, and authentication.</div>
+          <div class="step-tags">
+            <span class="step-tag py">FastAPI</span>
+            <span class="step-tag py">Django</span>
+            <span class="step-tag py">REST</span>
+          </div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-08</div>
+          <div class="step-title">Data Science & ML</div>
+          <div class="step-desc">NumPy, Pandas, Matplotlib, Scikit-learn. Data cleaning, visualization, and building your first ML models.</div>
+          <div class="step-tags">
+            <span class="step-tag py">NumPy</span>
+            <span class="step-tag py">Pandas</span>
+            <span class="step-tag py">sklearn</span>
+          </div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-09</div>
+          <div class="step-title">Async & Concurrency</div>
+          <div class="step-desc">asyncio, async/await patterns, threading vs multiprocessing, concurrent.futures, and building async web scrapers.</div>
+          <div class="step-tags">
+            <span class="step-tag py">asyncio</span>
+            <span class="step-tag py">threading</span>
+            <span class="step-tag py">async/await</span>
+          </div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-10</div>
+          <div class="step-title">Testing & DevOps</div>
+          <div class="step-desc">pytest, unittest, mocking, TDD principles, CI/CD pipelines, Docker containerization, and deployment to cloud platforms.</div>
+          <div class="step-tags">
+            <span class="step-tag py">pytest</span>
+            <span class="step-tag py">Docker</span>
+            <span class="step-tag py">CI/CD</span>
+          </div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-11</div>
+          <div class="step-title">Databases & ORMs</div>
+          <div class="step-desc">SQLAlchemy, Django ORM, PostgreSQL/SQLite integration, migrations, query optimization, and Redis caching.</div>
+          <div class="step-tags">
+            <span class="step-tag py">SQLAlchemy</span>
+            <span class="step-tag py">PostgreSQL</span>
+            <span class="step-tag py">Redis</span>
+          </div>
+        </div>
+
+        <div class="step-card py reveal">
+          <div class="step-num">PY-12</div>
+          <div class="step-title">Capstone Project</div>
+          <div class="step-desc">Build a full-stack Python application: backend API + database + authentication + deployment. Publish to GitHub and add to portfolio.</div>
+          <div class="step-tags">
+            <span class="step-tag py">portfolio</span>
+            <span class="step-tag py">full-stack</span>
+            <span class="step-tag py">deploy</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CENTER TIMELINE -->
+      <div class="timeline-center">
+        <div class="timeline-line"></div>
+      </div>
+
+      <!-- RIGHT: JAVA -->
+      <div class="roadmap-col right" id="java-section">
+
+        <!-- Phase 1 -->
+        <div class="phase-header reveal">
+          <div class="phase-tag java">Phase 1</div>
+          <div class="phase-title">☕ Java Foundations</div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-01</div>
+          <div class="step-title">Java Basics & JVM</div>
+          <div class="step-desc">Setup JDK, understand JVM/JRE/JDK, compile and run programs, primitive types, operators, type casting, and Scanner input.</div>
+          <div class="step-tags">
+            <span class="step-tag java">JVM</span>
+            <span class="step-tag java">primitives</span>
+            <span class="step-tag java">javac</span>
+          </div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-02</div>
+          <div class="step-title">Control Flow & Arrays</div>
+          <div class="step-desc">if/else, switch, for/while/do-while, break/continue, 1D and 2D arrays, ArrayList, and enhanced for-each loops.</div>
+          <div class="step-tags">
+            <span class="step-tag java">arrays</span>
+            <span class="step-tag java">ArrayList</span>
+            <span class="step-tag java">loops</span>
+          </div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-03</div>
+          <div class="step-title">OOP Pillars in Java</div>
+          <div class="step-desc">Classes, objects, constructors, access modifiers, inheritance, polymorphism, abstract classes, and interfaces with real-world examples.</div>
+          <div class="step-tags">
+            <span class="step-tag java">abstract</span>
+            <span class="step-tag java">interface</span>
+            <span class="step-tag java">extends</span>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="phase-header reveal">
+          <div class="phase-tag java">Phase 2</div>
+          <div class="phase-title">Intermediate Java</div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-04</div>
+          <div class="step-title">Collections Framework</div>
+          <div class="step-desc">List, Set, Map, Queue interfaces. HashMap, TreeMap, LinkedList, HashSet. Understand Big-O complexity and choose the right structure.</div>
+          <div class="step-tags">
+            <span class="step-tag java">HashMap</span>
+            <span class="step-tag java">TreeSet</span>
+            <span class="step-tag java">Queue</span>
+          </div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-05</div>
+          <div class="step-title">Exception Handling & I/O</div>
+          <div class="step-desc">Checked vs unchecked exceptions, try-catch-finally, custom exceptions, File I/O streams, BufferedReader, and serialization.</div>
+          <div class="step-tags">
+            <span class="step-tag java">try-catch</span>
+            <span class="step-tag java">FileIO</span>
+            <span class="step-tag java">Serializable</span>
+          </div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-06</div>
+          <div class="step-title">Generics & Lambdas</div>
+          <div class="step-desc">Generic classes/methods, wildcards, functional interfaces, lambda expressions, method references, and the Stream API.</div>
+          <div class="step-tags">
+            <span class="step-tag java">Generics</span>
+            <span class="step-tag java">Lambda</span>
+            <span class="step-tag java">Streams</span>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase-header reveal">
+          <div class="phase-tag java">Phase 3</div>
+          <div class="phase-title">Professional Java</div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-07</div>
+          <div class="step-title">Spring Boot Framework</div>
+          <div class="step-desc">Dependency injection, Spring MVC, REST controllers, Spring Data JPA, auto-configuration, and Spring Security basics.</div>
+          <div class="step-tags">
+            <span class="step-tag java">Spring</span>
+            <span class="step-tag java">@RestController</span>
+            <span class="step-tag java">JPA</span>
+          </div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-08</div>
+          <div class="step-title">Databases & Hibernate</div>
+          <div class="step-desc">JDBC, Hibernate ORM, entity mappings, JPQL queries, transaction management, connection pooling with HikariCP.</div>
+          <div class="step-tags">
+            <span class="step-tag java">Hibernate</span>
+            <span class="step-tag java">JDBC</span>
+            <span class="step-tag java">JPQL</span>
+          </div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-09</div>
+          <div class="step-title">Concurrency & Threads</div>
+          <div class="step-desc">Thread lifecycle, Runnable/Callable, ExecutorService, synchronized, locks, CompletableFuture, and reactive programming with Project Reactor.</div>
+          <div class="step-tags">
+            <span class="step-tag java">Thread</span>
+            <span class="step-tag java">ExecutorService</span>
+            <span class="step-tag java">CompletableFuture</span>
+          </div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-10</div>
+          <div class="step-title">Design Patterns</div>
+          <div class="step-desc">Singleton, Factory, Builder, Observer, Strategy, and Decorator patterns. Understand SOLID principles with practical Java examples.</div>
+          <div class="step-tags">
+            <span class="step-tag java">SOLID</span>
+            <span class="step-tag java">Singleton</span>
+            <span class="step-tag java">Builder</span>
+          </div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-11</div>
+          <div class="step-title">Testing & Build Tools</div>
+          <div class="step-desc">JUnit 5, Mockito, TDD, Maven/Gradle build automation, CI/CD with GitHub Actions, and SonarQube code quality analysis.</div>
+          <div class="step-tags">
+            <span class="step-tag java">JUnit5</span>
+            <span class="step-tag java">Mockito</span>
+            <span class="step-tag java">Maven</span>
+          </div>
+        </div>
+
+        <div class="step-card java reveal">
+          <div class="step-num">JV-12</div>
+          <div class="step-title">Microservices & Cloud</div>
+          <div class="step-desc">Spring Cloud, service discovery, API Gateway, Docker, Kubernetes basics, deployment to AWS/GCP, and monitoring with Actuator.</div>
+          <div class="step-tags">
+            <span class="step-tag java">microservices</span>
+            <span class="step-tag java">Docker</span>
+            <span class="step-tag java">Kubernetes</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logos">
+      <svg width="28" height="28" viewBox="0 0 256 255" xmlns="http://www.w3.org/2000/svg" style="opacity:0.5">
+        <defs>
+          <linearGradient id="fg1" x1="12%" y1="12%" x2="80%" y2="78%"><stop offset="0%" stop-color="#387EB8"/><stop offset="100%" stop-color="#366994"/></linearGradient>
+          <linearGradient id="fg2" x1="19%" y1="21%" x2="91%" y2="88%"><stop offset="0%" stop-color="#FFE052"/><stop offset="100%" stop-color="#FFC331"/></linearGradient>
+        </defs>
+        <path d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.413 36.218 63.095 36.218 63.095h21.3v-30.41s-1.149-36.218 35.632-36.218h61.37s34.465.557 34.465-33.315V33.97S194.67.072 126.916.072zm-34.29 19.574a11.1 11.1 0 0 1 11.1 11.1 11.1 11.1 0 0 1-11.1 11.1 11.1 11.1 0 0 1-11.1-11.1 11.1 11.1 0 0 1 11.1-11.1z" fill="url(#fg1)"/>
+        <path d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.218-63.096-36.218-63.096h-21.3v30.41s1.149 36.218-35.632 36.218h-61.37s-34.465-.557-34.465 33.315v56.932s-5.235 33.898 62.215 33.898z" fill="url(#fg2)"/>
+      </svg>
+      <span style="color:rgba(255,255,255,0.2);font-size:1.2rem">✦</span>
+      <svg width="28" height="28" viewBox="0 0 304 304" xmlns="http://www.w3.org/2000/svg" style="opacity:0.5">
+        <path d="M118.76 220.87s-14.03 8.16 9.99 10.93c29.07 3.32 43.92 2.84 75.97-3.22 0 0 8.43 5.29 20.2 9.87-71.84 30.79-162.6-1.79-106.16-17.58zM110.42 189.4s-15.74 11.65 8.3 14.14c31.11 3.2 55.69 3.47 98.18-4.7 0 0 5.87 5.96 15.1 9.21-86.95 25.44-183.77 2.01-121.58-18.65z" fill="#F89820"/>
+        <path d="M168.91 112.69c17.73 20.41-4.66 38.77-4.66 38.77s44.98-23.22 24.33-52.32c-19.31-27.13-34.13-40.63 46.04-87.12 0 0-125.84 31.42-65.71 100.67z" fill="#EA2D2E"/>
+        <path d="M183.29.01s38.32 38.33-36.35 97.33c-59.8 47.25-13.64 74.18-.02 104.95-34.93-31.51-60.52-59.28-43.35-85.12C128.38 78.48 197.69 61.21 183.29.01z" fill="#EA2D2E"/>
+        <path d="M132.88 301.19c66.49 4.25 168.57-2.36 171.04-33.77 0 0-4.65 11.95-54.96 21.43-56.57 10.71-126.39 9.47-167.76 2.6.01 0 8.47 7.01 51.68 9.74z" fill="#F89820"/>
+      </svg>
+    </div>
+    <p>Built for developers who dream in code &nbsp;·&nbsp; <a href="#">Python</a> &amp; <a href="#" style="color:var(--java-orange)">Java</a> Roadmap 2025</p>
+  </footer>
+
+</div><!-- end main-site -->
+
+<script>
+// ============ ENTRANCE PARTICLES ============
+(function() {
+  const container = document.getElementById('eParticles');
+  const colors = ['#3776AB','#FFD43B','#EA2D2E','#F89820','#fff'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'e-particle';
+    const size = Math.random() * 200 + 60;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      background: radial-gradient(circle, ${colors[i%colors.length]}33, transparent);
+      animation-delay: ${Math.random()*-8}s;
+      animation-duration: ${6 + Math.random()*6}s;
+    `;
+    container.appendChild(p);
+  }
+})();
+
+// ============ ENTRANCE FLOATING BOOKS ============
+(function() {
+  const container = document.getElementById('eBooks');
+  const items = ['📗','📘','📙','📚','📖','🐍','☕','💻','⚡','🔧'];
+  for (let i = 0; i < 14; i++) {
+    const el = document.createElement('div');
+    el.className = 'e-book';
+    el.textContent = items[i % items.length];
+    el.style.cssText = `
+      left: ${Math.random()*100}%;
+      animation-duration: ${8 + Math.random()*10}s;
+      animation-delay: ${Math.random()*-12}s;
+      font-size: ${1.2 + Math.random()*2}rem;
+    `;
+    container.appendChild(el);
+  }
+})();
+
+// ============ BACKGROUND ELEMENTS (main site) ============
+function buildBackground() {
+  const canvas = document.getElementById('bgCanvas');
+  const pyBooks = ['📗','📘','📖','🐍','🔬','⚡'];
+  const javaBooks = ['📙','📕','☕','🔧','⚙️','🏗️'];
+  const paperTexts = ['def main():','import sys','class Node:','for i in range:','public static','void main()','String[] args','try { catch }','@Override','return null;'];
+  const all = [...pyBooks, ...javaBooks];
+
+  // Floating books
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'bg-float float-book';
+    const isPy = i < 11;
+    el.textContent = isPy ? pyBooks[i%pyBooks.length] : javaBooks[(i-11)%javaBooks.length];
+    const rot = (Math.random()*40 - 20).toFixed(1);
+    el.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*120}%;
+      --rot:${rot}deg;
+      animation-duration:${7+Math.random()*8}s;
+      animation-delay:${Math.random()*-10}s;
+      font-size:${2+Math.random()*3}rem;
+    `;
+    canvas.appendChild(el);
+  }
+
+  // Floating papers
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'bg-float float-paper';
+    const rot = (Math.random()*30 - 15).toFixed(1);
+    el.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*140}%;
+      --rot:${rot}deg;
+      animation-duration:${9+Math.random()*8}s;
+      animation-delay:${Math.random()*-14}s;
+      width:${50+Math.random()*60}px;
+      height:${65+Math.random()*80}px;
+    `;
+    canvas.appendChild(el);
+  }
+
+  // Floating code snippets
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('div');
+    el.className = 'bg-float float-code';
+    const rot = (Math.random()*10 - 5).toFixed(1);
+    el.textContent = paperTexts[i % paperTexts.length];
+    el.style.cssText = `
+      left:${Math.random()*90}%;
+      top:${Math.random()*130}%;
+      --rot:${rot}deg;
+      animation-duration:${11+Math.random()*7}s;
+      animation-delay:${Math.random()*-15}s;
+    `;
+    canvas.appendChild(el);
+  }
+
+  // Python SVG logos in background
+  for (let i = 0; i < 5; i++) {
+    const el = document.createElement('div');
+    el.className = 'bg-float float-logo';
+    const isPy = i % 2 === 0;
+    el.style.cssText = `
+      left:${Math.random()*90}%;
+      top:${Math.random()*120}%;
+      --rot:${(Math.random()*20-10).toFixed(1)}deg;
+      animation-duration:${12+Math.random()*8}s;
+      animation-delay:${Math.random()*-16}s;
+    `;
+    if (isPy) {
+      el.innerHTML = `<svg width="50" height="50" viewBox="0 0 256 255" xmlns="http://www.w3.org/2000/svg"><path d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.413 36.218 63.095 36.218 63.095h21.3v-30.41s-1.149-36.218 35.632-36.218h61.37s34.465.557 34.465-33.315V33.97S194.67.072 126.916.072z" fill="#3776AB"/><path d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.218-63.096-36.218-63.096h-21.3v30.41s1.149 36.218-35.632 36.218h-61.37s-34.465-.557-34.465 33.315v56.932s-5.235 33.898 62.215 33.898z" fill="#FFD43B"/></svg>`;
+    } else {
+      el.innerHTML = `<svg width="50" height="50" viewBox="0 0 304 304" xmlns="http://www.w3.org/2000/svg"><path d="M118.76 220.87s-14.03 8.16 9.99 10.93c29.07 3.32 43.92 2.84 75.97-3.22 0 0 8.43 5.29 20.2 9.87-71.84 30.79-162.6-1.79-106.16-17.58zM110.42 189.4s-15.74 11.65 8.3 14.14c31.11 3.2 55.69 3.47 98.18-4.7 0 0 5.87 5.96 15.1 9.21-86.95 25.44-183.77 2.01-121.58-18.65z" fill="#F89820"/><path d="M168.91 112.69c17.73 20.41-4.66 38.77-4.66 38.77s44.98-23.22 24.33-52.32c-19.31-27.13-34.13-40.63 46.04-87.12 0 0-125.84 31.42-65.71 100.67z" fill="#EA2D2E"/><path d="M183.29.01s38.32 38.33-36.35 97.33c-59.8 47.25-13.64 74.18-.02 104.95-34.93-31.51-60.52-59.28-43.35-85.12C128.38 78.48 197.69 61.21 183.29.01z" fill="#EA2D2E"/></svg>`;
+    }
+    canvas.appendChild(el);
+  }
+}
+
+// ============ BOOK OPENING ANIMATION ============
+document.getElementById('enterBtn').addEventListener('click', function() {
+  const entrance = document.getElementById('entrance');
+  const bookOpen = document.getElementById('book-open');
+  const book3d = document.getElementById('book3d');
+  const bookGlow = document.getElementById('bookGlow');
+
+  // Fade out entrance
+  entrance.style.transition = 'opacity 0.5s';
+  entrance.style.opacity = '0';
+
+  setTimeout(() => {
+    entrance.style.display = 'none';
+    bookOpen.style.display = 'flex';
+
+    // Trigger book opening after brief pause
+    setTimeout(() => {
+      book3d.classList.add('book-open-active', 'open-anim');
+      bookGlow.classList.add('visible');
+
+      // Flash of light
+      const flash = document.createElement('div');
+      flash.style.cssText = `
+        position:fixed;inset:0;
+        background:radial-gradient(ellipse at center, rgba(255,212,59,0.15), transparent 60%);
+        pointer-events:none;z-index:9999;
+        animation: flashFade 1s 0.8s forwards;
+        opacity:0;
+      `;
+      document.head.insertAdjacentHTML('beforeend', `<style>@keyframes flashFade{0%{opacity:0}30%{opacity:1}100%{opacity:0}}</style>`);
+      document.body.appendChild(flash);
+
+      // Go to main site
+      setTimeout(() => {
+        bookOpen.style.transition = 'opacity 0.6s';
+        bookOpen.style.opacity = '0';
+        setTimeout(() => {
+          bookOpen.style.display = 'none';
+          const mainSite = document.getElementById('main-site');
+          mainSite.style.display = 'block';
+          buildBackground();
+          setTimeout(() => {
+            mainSite.classList.add('visible');
+            initScrollReveal();
+          }, 50);
+        }, 600);
+      }, 2000);
+    }, 300);
+  }, 500);
+});
+
+// ============ SCROLL REVEAL ============
+function initScrollReveal() {
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+}
+
+function scrollToSection(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
